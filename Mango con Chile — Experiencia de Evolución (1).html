@@ -1,0 +1,1550 @@
+<!DOCTYPE html>
+<html lang="es-MX" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mango con Chile — Agencia de Innovación y Tecnología</title>
+  <meta name="description" content="InnovaCodeHub y Nexu evolucionan en Mango con Chile — Agencia de Innovación y Tecnología." />
+
+  <!-- Favicon SVG inline del Isotipo Circular MC -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='15' y1='10' x2='88' y2='90' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%23FF9E00'/%3E%3Cstop offset='52%25' stop-color='%23E63946'/%3E%3Cstop offset='100%25' stop-color='%237209B7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='50' cy='50' r='44' fill='%23FFFFFF' stroke='url(%23g)' stroke-width='7'/%3E%3Cpath d='M22 68V34c0-2 2.3-3.1 3.9-1.8L38 42.3l12.1-10.1c1.6-1.3 3.9-.2 3.9 1.8v34h-8V45.4L38 52l-8-6.6V68h-8z' fill='%23FF9E00'/%3E%3Cpath d='M77.5 44.5c-2.4-3.2-5.7-4.7-9.4-4.7-5.9 0-10.1 4.6-10.1 11.5s4.2 11.5 10.2 11.5c3.7 0 7-1.6 9.3-4.8l4.7 4.6c-3.5 4.3-8.4 6.6-14.4 6.6-10.2 0-17.4-7.3-17.4-17.9s7.2-17.9 17.4-17.9c6 0 10.9 2.3 14.4 6.6l-4.7 4.5z' fill='%23E63946'/%3E%3C/svg%3E" />
+
+  <!-- Google Fonts: Outfit + Plus Jakarta Sans + Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            mango: '#FF9E00',
+            chile: '#E63946',
+            amarillo: '#FFD166',
+            morado: '#7209B7',
+            carbon: '#1F1F24',
+            crema: '#FAF9F6',
+            tallo: '#2A9D8F'
+          },
+          fontFamily: {
+            display: ['Outfit', 'Plus Jakarta Sans', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          },
+          boxShadow: {
+            'glass': '0 14px 40px -12px rgba(31, 31, 36, 0.08), inset 0 1px 0 0 rgba(255, 255, 255, 0.92)',
+            'glass-lg': '0 24px 64px -16px rgba(31, 31, 36, 0.13), inset 0 1px 0 0 rgba(255, 255, 255, 0.98)',
+            'mango-glow': '0 18px 42px -10px rgba(255, 158, 0, 0.35)',
+            'chile-glow': '0 18px 42px -10px rgba(230, 57, 70, 0.35)',
+            'morado-glow': '0 18px 42px -10px rgba(114, 9, 183, 0.30)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-base: #FAF9F6;
+      --mango: #FF9E00;
+      --chile: #E63946;
+      --amarillo: #FFD166;
+      --morado: #7209B7;
+      --carbon: #1F1F24;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--bg-base);
+      color: var(--carbon);
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body.curtain-locked {
+      overflow: hidden;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+    }
+
+    /* Superficies Liquid Glass estilo Apple */
+    .liquid-glass {
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.88);
+      box-shadow: 0 14px 38px -12px rgba(31, 31, 36, 0.08), inset 0 1px 1px rgba(255, 255, 255, 0.96);
+    }
+
+    .liquid-glass-strong {
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(26px);
+      -webkit-backdrop-filter: blur(26px);
+      border: 1px solid rgba(31, 31, 36, 0.06);
+      box-shadow: 0 24px 64px -18px rgba(31, 31, 36, 0.11), inset 0 1px 0 rgba(255, 255, 255, 1);
+    }
+
+    /* Orbes ambientales luminosos */
+    .ambient-orb {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(95px);
+      pointer-events: none;
+      will-change: transform;
+      animation: floatOrb 16s ease-in-out infinite alternate;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(30px, -24px, 0) scale(1.08); }
+      100% { transform: translate3d(-22px, 24px, 0) scale(0.95); }
+    }
+
+    /* Cortina de entrada cinematográfica */
+    #entryCurtain {
+      background: radial-gradient(circle at 22% 20%, rgba(255, 158, 0, 0.20), transparent 46%),
+                  radial-gradient(circle at 80% 78%, rgba(230, 57, 70, 0.20), transparent 48%),
+                  radial-gradient(circle at 76% 18%, rgba(114, 9, 183, 0.22), transparent 45%),
+                  #1F1F24;
+      transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.95s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.85s ease;
+    }
+    #entryCurtain.curtain-hidden {
+      opacity: 0;
+      transform: scale(1.05);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    /* Pulso del isotipo en cortina */
+    @keyframes pulseHalo {
+      0%, 100% { transform: scale(1); opacity: 0.45; }
+      50% { transform: scale(1.22); opacity: 0.16; }
+    }
+    .badge-halo {
+      animation: pulseHalo 2.6s ease-in-out infinite;
+    }
+
+    /* Botón magnético con destello diagonal */
+    .btn-magnetic {
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, background-color 0.3s ease;
+      will-change: transform;
+    }
+    .btn-magnetic::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -130%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.38), transparent);
+      transform: skewX(-22deg);
+      transition: left 0.7s ease;
+    }
+    .btn-magnetic:hover::after {
+      left: 150%;
+    }
+
+    /* Tarjetas 3D Tilt */
+    .tilt-card {
+      transform-style: preserve-3d;
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease;
+      will-change: transform;
+    }
+
+    /* Animación de colisión y fusión en Hero */
+    .fusion-card {
+      transition: transform 0.85s cubic-bezier(0.68, -0.1, 0.32, 1.15), opacity 0.58s ease, filter 0.58s ease;
+    }
+    .fusion-stage.is-merging .card-left {
+      transform: translate3d(56%, 0, 0) scale(0.62) rotate(7deg) !important;
+      opacity: 0;
+      filter: blur(10px);
+    }
+    .fusion-stage.is-merging .card-right {
+      transform: translate3d(-56%, 0, 0) scale(0.62) rotate(-7deg) !important;
+      opacity: 0;
+      filter: blur(10px);
+    }
+    @media (max-width: 767px) {
+      .fusion-stage.is-merging .card-left {
+        transform: translate3d(0, 52%, 0) scale(0.7) !important;
+      }
+      .fusion-stage.is-merging .card-right {
+        transform: translate3d(0, -52%, 0) scale(0.7) !important;
+      }
+    }
+
+    /* Onda expansiva (Shockwave Ring) */
+    .shockwave-ring {
+      position: absolute;
+      inset: 0;
+      margin: auto;
+      width: 140px;
+      height: 140px;
+      border-radius: 9999px;
+      border: 4px solid #FF9E00;
+      box-shadow: 0 0 40px rgba(230, 57, 70, 0.55), inset 0 0 28px rgba(255, 209, 102, 0.65);
+      opacity: 0;
+      transform: scale(0.15);
+      pointer-events: none;
+      z-index: 25;
+    }
+    .shockwave-ring.animate-shockwave {
+      animation: shockwaveExpand 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes shockwaveExpand {
+      0% { opacity: 0.95; transform: scale(0.15); border-width: 8px; border-color: #FFD166; }
+      40% { opacity: 0.85; border-color: #FF9E00; }
+      75% { opacity: 0.45; border-color: #E63946; }
+      100% { opacity: 0; transform: scale(6.2); border-width: 1px; border-color: #7209B7; }
+    }
+
+    /* Destello central durante la fusión */
+    .fusion-flash {
+      position: absolute;
+      inset: 0;
+      margin: auto;
+      width: 260px;
+      height: 260px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(255, 209, 102, 0.95) 0%, rgba(255, 158, 0, 0.55) 36%, rgba(230, 57, 70, 0.25) 68%, transparent 100%);
+      opacity: 0;
+      transform: scale(0.2);
+      pointer-events: none;
+      z-index: 20;
+    }
+    .fusion-flash.animate-flash {
+      animation: flashBurst 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes flashBurst {
+      0% { opacity: 0; transform: scale(0.2); }
+      28% { opacity: 1; transform: scale(1.85); }
+      100% { opacity: 0; transform: scale(2.8); }
+    }
+
+    /* Revelación cinética del logotipo */
+    .logo-reveal-wrap {
+      opacity: 0;
+      transform: scale(0.82) translateY(24px);
+      transition: opacity 0.95s cubic-bezier(0.16, 1, 0.3, 1), transform 0.95s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .fusion-stage.is-merged .logo-reveal-wrap {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+
+    /* Pulso de celebración en el logotipo */
+    @keyframes logoPulseCelebration {
+      0% { transform: scale(1); }
+      35% { transform: scale(1.07); }
+      70% { transform: scale(0.98); }
+      100% { transform: scale(1); }
+    }
+    .pulse-celebrate {
+      animation: logoPulseCelebration 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Cinta cinética inclinada infinita (Marquee) */
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 24s linear infinite;
+      will-change: transform;
+    }
+    .marquee-track:hover {
+      animation-play-state: paused;
+    }
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Ecualizador animado de 4 barras */
+    .eq-bar {
+      width: 3px;
+      border-radius: 9999px;
+      background: linear-gradient(180deg, #FFD166 0%, #FF9E00 45%, #E63946 100%);
+      height: 5px;
+      transition: height 0.18s ease;
+    }
+    .audio-playing .eq-bar:nth-child(1) { animation: eqBounce 0.48s ease-in-out infinite alternate; }
+    .audio-playing .eq-bar:nth-child(2) { animation: eqBounce 0.38s ease-in-out 0.12s infinite alternate; }
+    .audio-playing .eq-bar:nth-child(3) { animation: eqBounce 0.56s ease-in-out 0.06s infinite alternate; }
+    .audio-playing .eq-bar:nth-child(4) { animation: eqBounce 0.42s ease-in-out 0.18s infinite alternate; }
+
+    @keyframes eqBounce {
+      0% { height: 4px; }
+      100% { height: 18px; }
+    }
+
+    /* Scroll reveal suave */
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal-on-scroll.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="curtain-locked selection:bg-amarillo/55 selection:text-carbon relative">
+
+  <!-- Audio principal listo para reproducir musica.mp3 en Netlify / Vercel -->
+  <audio id="bg-music" src="musica.mp3" loop preload="auto"></audio>
+
+  <!-- Canvas de pantalla completa para partículas físicas -->
+  <canvas id="fxCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-50"></canvas>
+
+  <!-- Fondos ambientales luminosos -->
+  <div class="fixed inset-0 overflow-hidden pointer-events-none -z-10">
+    <div class="ambient-orb w-[520px] h-[520px] bg-amarillo/30 -top-40 -left-24"></div>
+    <div class="ambient-orb w-[460px] h-[460px] bg-mango/22 top-[16%] -right-32" style="animation-delay: -5s;"></div>
+    <div class="ambient-orb w-[420px] h-[420px] bg-morado/14 bottom-[14%] -left-28" style="animation-delay: -9s;"></div>
+    <div class="ambient-orb w-[400px] h-[400px] bg-chile/14 -bottom-24 right-[6%]" style="animation-delay: -3s;"></div>
+  </div>
+
+  <!-- =========================================================
+       1. CORTINA DE ENTRADA CINEMATOGRÁFICA (FULL-SCREEN)
+  ========================================================== -->
+  <div id="entryCurtain" class="fixed inset-0 z-50 flex flex-col items-center justify-center px-6 overflow-hidden">
+    <div class="relative z-10 max-w-2xl mx-auto text-center">
+      <!-- Isotipo circular MC con pulso sutil -->
+      <div class="relative inline-flex items-center justify-center mb-9">
+        <div class="badge-halo absolute w-24 h-24 rounded-full bg-gradient-to-tr from-mango via-chile to-morado blur-xl"></div>
+        <svg class="relative w-20 h-20 drop-shadow-lg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Isotipo MC">
+          <defs>
+            <linearGradient id="mcRingCurtain" x1="15" y1="10" x2="88" y2="90" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FF9E00" />
+              <stop offset="52%" stop-color="#E63946" />
+              <stop offset="100%" stop-color="#7209B7" />
+            </linearGradient>
+          </defs>
+          <circle cx="50" cy="50" r="44" fill="#FFFFFF" stroke="url(#mcRingCurtain)" stroke-width="6.5" />
+          <path d="M23 68V34.5C23 32.5 25.3 31.4 26.9 32.7L38.2 42.3L49.5 32.7C51.1 31.4 53.4 32.5 53.4 34.5V68H45.6V45.4L38.2 51.8L30.8 45.4V68H23Z" fill="#FF9E00" />
+          <path d="M68.5 32.5C70 28.5 73.2 26 76.8 25.5" stroke="#2A9D8F" stroke-width="3.4" stroke-linecap="round" />
+          <path d="M64.2 35.2C66.8 33.4 70.6 33.4 73.2 35.2" stroke="#2A9D8F" stroke-width="3" stroke-linecap="round" />
+          <path d="M77.5 44.5C75.1 41.3 71.8 39.8 68.1 39.8C62.2 39.8 58 44.4 58 51.3C58 58.3 62.2 62.8 68.2 62.8C71.9 62.8 75.2 61.2 77.5 58L82.2 62.6C78.7 66.9 73.8 69.2 67.8 69.2C57.6 69.2 50.4 61.9 50.4 51.3C50.4 40.7 57.6 33.4 67.8 33.4C73.8 33.4 78.7 35.7 82.2 40L77.5 44.5Z" fill="#E63946" />
+        </svg>
+      </div>
+
+      <p class="text-[11px] sm:text-xs font-bold uppercase tracking-[0.28em] text-amarillo mb-4">
+        Comunicado Especial
+      </p>
+
+      <h1 class="font-display font-extrabold text-4xl sm:text-6xl tracking-tight text-white leading-[1.06] mb-5">
+        Algo grande acaba de evolucionar...
+      </h1>
+
+      <p class="text-base sm:text-lg text-white/75 max-w-lg mx-auto leading-relaxed mb-10">
+        Sube el volumen. Estamos listos para compartir contigo nuestra nueva etapa.
+      </p>
+
+      <!-- Botón principal de entrada -->
+      <div class="flex flex-col items-center gap-4">
+        <button
+          id="enterExperienceBtn"
+          type="button"
+          class="btn-magnetic inline-flex items-center justify-center gap-3 px-9 py-4 rounded-full bg-gradient-to-r from-mango via-chile to-morado text-white font-display font-bold text-base sm:text-lg shadow-chile-glow hover:scale-[1.03] active:scale-95"
+        >
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <span>Entrar a la experiencia</span>
+        </button>
+
+        <button
+          id="enterSilentBtn"
+          type="button"
+          class="text-xs sm:text-sm font-semibold text-white/55 hover:text-white transition-colors py-1.5 px-4 rounded-full"
+        >
+          Entrar sin sonido
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       2. HEADER MINIMALISTA STICKY LIQUID GLASS
+  ========================================================== -->
+  <header class="fixed top-0 inset-x-0 z-40 px-4 sm:px-6 pt-4">
+    <div class="max-w-6xl mx-auto liquid-glass rounded-full px-4 sm:px-6 py-2.5 flex items-center justify-between gap-4">
+      <a href="#hero" class="flex items-center gap-3 group focus:outline-none">
+        <!-- Isotipo circular MC -->
+        <svg class="w-10 h-10 shrink-0 transition-transform duration-300 group-hover:scale-105" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Isotipo Mango con Chile">
+          <defs>
+            <linearGradient id="mcRingHeader" x1="15" y1="10" x2="88" y2="90" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FF9E00" />
+              <stop offset="52%" stop-color="#E63946" />
+              <stop offset="100%" stop-color="#7209B7" />
+            </linearGradient>
+          </defs>
+          <circle cx="50" cy="50" r="44" fill="#FFFFFF" fill-opacity="0.96" stroke="url(#mcRingHeader)" stroke-width="6.5" />
+          <path d="M23 68V34.5C23 32.5 25.3 31.4 26.9 32.7L38.2 42.3L49.5 32.7C51.1 31.4 53.4 32.5 53.4 34.5V68H45.6V45.4L38.2 51.8L30.8 45.4V68H23Z" fill="#FF9E00" />
+          <path d="M68.5 32.5C70 28.5 73.2 26 76.8 25.5" stroke="#2A9D8F" stroke-width="3.4" stroke-linecap="round" />
+          <path d="M64.2 35.2C66.8 33.4 70.6 33.4 73.2 35.2" stroke="#2A9D8F" stroke-width="3" stroke-linecap="round" />
+          <path d="M77.5 44.5C75.1 41.3 71.8 39.8 68.1 39.8C62.2 39.8 58 44.4 58 51.3C58 58.3 62.2 62.8 68.2 62.8C71.9 62.8 75.2 61.2 77.5 58L82.2 62.6C78.7 66.9 73.8 69.2 67.8 69.2C57.6 69.2 50.4 61.9 50.4 51.3C50.4 40.7 57.6 33.4 67.8 33.4C73.8 33.4 78.7 35.7 82.2 40L77.5 44.5Z" fill="#E63946" />
+        </svg>
+        <div class="flex flex-col">
+          <span class="font-display font-extrabold text-sm sm:text-base tracking-wider text-carbon uppercase leading-tight">
+            MANGO CON CHILE
+          </span>
+          <span class="text-[10px] sm:text-[11px] font-medium text-carbon/60 tracking-wide">
+            Agencia de Innovación y Tecnología
+          </span>
+        </div>
+      </a>
+
+      <!-- Etiqueta sutil derecha -->
+      <div class="hidden sm:inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-carbon/5 border border-carbon/8">
+        <span class="w-2 h-2 rounded-full bg-chile"></span>
+        <span class="text-xs font-bold uppercase tracking-[0.14em] text-carbon">Nueva Etapa</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- =========================================================
+         3. HERO & ESCENARIO INTERACTIVO DE FUSIÓN 3D
+    ========================================================== -->
+    <section id="hero" class="relative pt-32 pb-20 sm:pt-36 sm:pb-24 px-4 sm:px-6">
+      <div class="max-w-5xl mx-auto">
+        <!-- Encabezado Editorial -->
+        <div class="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
+          <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full liquid-glass mb-6">
+            <span class="w-2 h-2 rounded-full bg-mango"></span>
+            <span class="text-xs font-bold uppercase tracking-[0.2em] text-carbon/80">Evolución Oficial</span>
+          </div>
+          <h2 class="font-display font-extrabold text-4xl sm:text-6xl tracking-tight text-carbon leading-[1.06] mb-5">
+            Dos caminos que crecen hasta volverse uno.
+          </h2>
+          <p class="text-base sm:text-lg text-carbon/70 max-w-2xl mx-auto leading-relaxed">
+            <strong class="text-carbon font-semibold">InnovaCodeHub</strong> (tecnología, código y educación) y <strong class="text-carbon font-semibold">Nexu</strong> (marketing, branding y creatividad) crecieron tanto que decidimos unir toda nuestra fuerza bajo un mismo techo.
+          </p>
+        </div>
+
+        <!-- Contenedor Principal de Fusión -->
+        <div
+          id="fusionStage"
+          class="fusion-stage relative liquid-glass-strong rounded-[2.25rem] p-6 sm:p-10 md:p-14 overflow-hidden min-h-[460px] sm:min-h-[500px] flex flex-col items-center justify-center"
+        >
+          <!-- Destello central y Onda Expansiva -->
+          <div id="fusionFlash" class="fusion-flash"></div>
+          <div id="shockwaveRing" class="shockwave-ring"></div>
+
+          <!-- Estado 1: Tarjetas 3D Tilt enfrentadas -->
+          <div id="fusionInputs" class="w-full relative z-10">
+            <div class="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] items-center gap-6 md:gap-5">
+              <!-- Tarjeta 1: InnovaCodeHub -->
+              <div class="fusion-card card-left tilt-card bg-white/95 rounded-3xl p-7 sm:p-8 border border-carbon/8 shadow-glass text-left">
+                <div class="flex items-center justify-between mb-5">
+                  <div class="w-12 h-12 rounded-2xl bg-mango/15 text-mango flex items-center justify-center">
+                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="16 18 22 12 16 6"></polyline>
+                      <polyline points="8 6 2 12 8 18"></polyline>
+                      <line x1="14" y1="4" x2="10" y2="20"></line>
+                    </svg>
+                  </div>
+                  <span class="text-[11px] font-bold uppercase tracking-widest px-3 py-1 rounded-full bg-mango/15 text-carbon">Tecnología</span>
+                </div>
+                <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-carbon mb-2">InnovaCodeHub</h3>
+                <p class="text-sm sm:text-base text-carbon/70 leading-relaxed mb-5">
+                  Tecnología, código y educación. Desarrollo web a la medida, sistemas robustos y formación digital con impacto real.
+                </p>
+                <div class="flex flex-wrap gap-2">
+                  <span class="text-xs font-semibold px-3 py-1 rounded-full bg-crema border border-carbon/8 text-carbon/75">Código</span>
+                  <span class="text-xs font-semibold px-3 py-1 rounded-full bg-crema border border-carbon/8 text-carbon/75">Desarrollo Web</span>
+                  <span class="text-xs font-semibold px-3 py-1 rounded-full bg-crema border border-carbon/8 text-carbon/75">Educación</span>
+                </div>
+              </div>
+
+              <!-- Conector central -->
+              <div class="flex items-center justify-center">
+                <div class="w-12 h-12 rounded-full bg-crema border border-carbon/10 flex items-center justify-center text-carbon/60 shadow-inner">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                  </svg>
+                </div>
+              </div>
+
+              <!-- Tarjeta 2: Nexu -->
+              <div class="fusion-card card-right tilt-card bg-white/95 rounded-3xl p-7 sm:p-8 border border-carbon/8 shadow-glass text-left">
+                <div class="flex items-center justify-between mb-5">
+                  <div class="w-12 h-12 rounded-2xl bg-morado/12 text-morado flex items-center justify-center">
+                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                    </svg>
+                  </div>
+                  <span class="text-[11px] font-bold uppercase tracking-widest px-3 py-1 rounded-full bg-morado/12 text-morado">Creatividad</span>
+                </div>
+                <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-carbon mb-2">Nexu</h3>
+                <p class="text-sm sm:text-base text-carbon/70 leading-relaxed mb-5">
+                  Marketing, branding y creatividad. Identidades memorables, diseño estratégico y comunicación con personalidad propia.
+                </p>
+                <div class="flex flex-wrap gap-2">
+                  <span class="text-xs font-semibold px-3 py-1 rounded-full bg-crema border border-carbon/8 text-carbon/75">Marketing</span>
+                  <span class="text-xs font-semibold px-3 py-1 rounded-full bg-crema border border-carbon/8 text-carbon/75">Branding</span>
+                  <span class="text-xs font-semibold px-3 py-1 rounded-full bg-crema border border-carbon/8 text-carbon/75">Creatividad</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- CTA Central Glowing -->
+            <div class="mt-10 text-center">
+              <button
+                id="discoverEvolutionBtn"
+                type="button"
+                class="btn-magnetic inline-flex items-center justify-center gap-3 px-9 py-4 rounded-full bg-gradient-to-r from-mango via-chile to-morado text-white font-display font-bold text-base sm:text-lg shadow-chile-glow hover:scale-[1.03] active:scale-95"
+              >
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1" />
+                </svg>
+                <span>Descubrir la evolución</span>
+              </button>
+              <p class="text-xs font-medium text-carbon/50 mt-3">Pulsa para activar la transformación</p>
+            </div>
+          </div>
+
+          <!-- Estado 2: Revelación Cinética del Logotipo Gigante MANGO CON CHILE -->
+          <div id="fusionResult" class="logo-reveal-wrap hidden w-full text-center relative z-10 py-3">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amarillo/40 text-carbon text-xs font-bold uppercase tracking-[0.2em] mb-6">
+              <span class="w-2 h-2 rounded-full bg-chile"></span>
+              Presentamos nuestra nueva identidad
+            </div>
+
+            <!-- LOGOTIPO PRINCIPAL EXACTO EN SVG -->
+            <div id="revealedLogoWrap" class="max-w-xl mx-auto px-2 mb-6 transition-transform duration-500">
+              <svg viewBox="0 0 640 285" class="w-full h-auto drop-shadow-sm" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logotipo principal Mango con Chile">
+                <!-- MANGO en #FF9E00 -->
+                <text
+                  x="320"
+                  y="124"
+                  text-anchor="middle"
+                  fill="#FF9E00"
+                  font-family="'Outfit', 'Plus Jakarta Sans', sans-serif"
+                  font-weight="900"
+                  font-size="136"
+                  letter-spacing="3"
+                >MANGO</text>
+
+                <!-- CON en #7209B7 + línea inferior morada -->
+                <text
+                  x="104"
+                  y="206"
+                  text-anchor="middle"
+                  fill="#7209B7"
+                  font-family="'Outfit', 'Plus Jakarta Sans', sans-serif"
+                  font-weight="800"
+                  font-size="56"
+                  letter-spacing="1.5"
+                >CON</text>
+                <rect x="40" y="220" width="128" height="11" rx="5.5" fill="#7209B7" />
+
+                <!-- CH en #E63946 -->
+                <text
+                  x="275"
+                  y="242"
+                  text-anchor="middle"
+                  fill="#E63946"
+                  font-family="'Outfit', 'Plus Jakarta Sans', sans-serif"
+                  font-weight="900"
+                  font-size="122"
+                  letter-spacing="2"
+                >CH</text>
+
+                <!-- Letra I reemplazada por chile rojo estilizado con tallo verde -->
+                <g transform="translate(364, 128)">
+                  <path d="M27 25C30 14 38 6 48 4C49.5 3.7 51 5 50.4 6.5C47 13.5 39 17.5 34.5 26.5" fill="#2A9D8F" />
+                  <path d="M26 26C28 16 35 8 46 5.5" stroke="#2A9D8F" stroke-width="4.5" stroke-linecap="round" />
+                  <path d="M16 31C21 24 33 24 39 31C35 35 20 35 16 31Z" fill="#1F1F24" />
+                  <path d="M17 31C11 46 11 71 19 95C24.5 111 33 125 45 135C46.8 136.5 49.2 134.5 48.1 132.4C41.5 119 37 104 37.5 84C38 64 43 45 38 31C33 27 22 27 17 31Z" fill="#E63946" />
+                  <path d="M22.5 43C19.5 55 20 72 24.5 88" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="3.5" stroke-linecap="round" />
+                </g>
+
+                <!-- LE en #E63946 -->
+                <text
+                  x="505"
+                  y="242"
+                  text-anchor="middle"
+                  fill="#E63946"
+                  font-family="'Outfit', 'Plus Jakarta Sans', sans-serif"
+                  font-weight="900"
+                  font-size="122"
+                  letter-spacing="2"
+                >LE</text>
+              </svg>
+            </div>
+
+            <p class="font-display font-extrabold text-xl sm:text-2xl text-carbon tracking-tight mb-2">
+              Agencia de Innovación y Tecnología
+            </p>
+            <p class="text-sm sm:text-base text-carbon/70 max-w-xl mx-auto leading-relaxed mb-7">
+              La unión definitiva entre ingeniería digital, estrategia y creatividad sin moldes.
+            </p>
+
+            <button
+              id="replayFusionBtn"
+              type="button"
+              class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold text-carbon/75 hover:text-carbon bg-crema hover:bg-white border border-carbon/10 transition-all"
+            >
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="1 4 1 10 7 10"></polyline>
+                <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+              </svg>
+              <span>Repetir transformación</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. CINTA CINÉTICA INCLINADA INFINITA (MARQUEE)
+    ========================================================== -->
+    <section aria-label="Especialidades de Mango con Chile" class="py-6 overflow-hidden">
+      <div class="-mx-6 bg-carbon text-white py-5 shadow-xl transform -rotate-1">
+        <div class="marquee-track flex items-center gap-8 font-display font-extrabold text-lg sm:text-2xl tracking-[0.14em] uppercase">
+          <span class="flex items-center gap-8 pr-8">
+            <span>INNOVACIÓN</span><span class="w-2.5 h-2.5 rounded-full bg-mango inline-block"></span>
+            <span>TECNOLOGÍA</span><span class="w-2.5 h-2.5 rounded-full bg-chile inline-block"></span>
+            <span>CREATIVIDAD</span><span class="w-2.5 h-2.5 rounded-full bg-amarillo inline-block"></span>
+            <span>DESARROLLO WEB</span><span class="w-2.5 h-2.5 rounded-full bg-morado inline-block"></span>
+            <span>MARKETING</span><span class="w-2.5 h-2.5 rounded-full bg-mango inline-block"></span>
+            <span class="text-amarillo">ESTRATEGIA</span><span class="w-2.5 h-2.5 rounded-full bg-chile inline-block"></span>
+          </span>
+          <span class="flex items-center gap-8 pr-8" aria-hidden="true">
+            <span>INNOVACIÓN</span><span class="w-2.5 h-2.5 rounded-full bg-mango inline-block"></span>
+            <span>TECNOLOGÍA</span><span class="w-2.5 h-2.5 rounded-full bg-chile inline-block"></span>
+            <span>CREATIVIDAD</span><span class="w-2.5 h-2.5 rounded-full bg-amarillo inline-block"></span>
+            <span>DESARROLLO WEB</span><span class="w-2.5 h-2.5 rounded-full bg-morado inline-block"></span>
+            <span>MARKETING</span><span class="w-2.5 h-2.5 rounded-full bg-mango inline-block"></span>
+            <span class="text-amarillo">ESTRATEGIA</span><span class="w-2.5 h-2.5 rounded-full bg-chile inline-block"></span>
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5. FILOSOFÍA DE MARCA ("LO DULCE Y LO PICANTE")
+    ========================================================== -->
+    <section id="filosofia" class="relative py-24 sm:py-32 px-4 sm:px-6">
+      <div class="max-w-5xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-14 reveal-on-scroll">
+          <span class="inline-block text-xs font-bold uppercase tracking-[0.24em] text-morado mb-3">Nuestra Filosofía</span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-5xl tracking-tight text-carbon mb-4">
+            Lo dulce y Lo picante
+          </h2>
+          <p class="text-carbon/70 text-base sm:text-lg leading-relaxed">
+            El contraste que define nuestra forma de trabajar: cercanía impecable con resultados que destacan.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-7 reveal-on-scroll">
+          <!-- Tarjeta 1: Lo dulce -->
+          <article class="tilt-card liquid-glass-strong rounded-[2rem] p-8 sm:p-10 border-t-4 border-t-mango hover:shadow-mango-glow relative overflow-hidden">
+            <div class="absolute -right-12 -top-12 w-44 h-44 rounded-full bg-amarillo/35 blur-2xl pointer-events-none"></div>
+            <div class="relative z-10">
+              <div class="flex items-center justify-between mb-6">
+                <span class="text-xs font-bold uppercase tracking-[0.2em] text-mango">01 / Esencia</span>
+                <div class="w-12 h-12 rounded-2xl bg-amarillo/35 text-mango flex items-center justify-center">
+                  <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="9"></circle>
+                    <path d="M8 14s1.5 2 4 2 4-2 4-2"></path>
+                    <line x1="9" y1="9" x2="9.01" y2="9"></line>
+                    <line x1="15" y1="9" x2="15.01" y2="9"></line>
+                  </svg>
+                </div>
+              </div>
+              <h3 class="font-display font-extrabold text-3xl sm:text-4xl text-carbon mb-4">Lo dulce</h3>
+              <p class="text-carbon/75 text-base sm:text-lg leading-relaxed">
+                Diseño limpio, trato cercano y tecnología que funciona desde el primer día. Cuidamos cada detalle para que trabajar juntos sea claro, ágil y disfrutable.
+              </p>
+            </div>
+          </article>
+
+          <!-- Tarjeta 2: Lo picante -->
+          <article class="tilt-card liquid-glass-strong rounded-[2rem] p-8 sm:p-10 border-t-4 border-t-chile hover:shadow-chile-glow relative overflow-hidden">
+            <div class="absolute -right-12 -top-12 w-44 h-44 rounded-full bg-chile/18 blur-2xl pointer-events-none"></div>
+            <div class="relative z-10">
+              <div class="flex items-center justify-between mb-6">
+                <span class="text-xs font-bold uppercase tracking-[0.2em] text-chile">02 / Carácter</span>
+                <div class="w-12 h-12 rounded-2xl bg-chile/12 text-chile flex items-center justify-center">
+                  <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2c.5 4-2 6.5-2 10a4 4 0 0 0 8 0c0-3.2-2.2-5.2-3-8.5"></path>
+                    <path d="M12 22c-4.4 0-8-3.2-8-7.5 0-3.2 2-6 4.5-8"></path>
+                  </svg>
+                </div>
+              </div>
+              <h3 class="font-display font-extrabold text-3xl sm:text-4xl text-carbon mb-4">Lo picante</h3>
+              <p class="text-carbon/75 text-base sm:text-lg leading-relaxed">
+                Ideas audaces, estrategias que destacan y resultados reales. Creamos marcas, plataformas y campañas con actitud que rompen la rutina.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         6. SECCIÓN DE TRANQUILIDAD ("LO QUE NO CAMBIA")
+    ========================================================== -->
+    <section id="constantes" class="relative py-20 sm:py-28 px-4 sm:px-6">
+      <div class="max-w-5xl mx-auto">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal-on-scroll">
+          <div>
+            <span class="inline-block text-xs font-bold uppercase tracking-[0.24em] text-chile mb-3">Respaldo Total</span>
+            <h2 class="font-display font-extrabold text-3xl sm:text-5xl tracking-tight text-carbon leading-tight">
+              Lo que NO cambia
+            </h2>
+          </div>
+          <p class="text-carbon/70 text-sm sm:text-base max-w-md leading-relaxed">
+            Evoluciona nuestra imagen y crece nuestra capacidad; el compromiso contigo sigue intacto desde el primer día.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 reveal-on-scroll">
+          <!-- Tarjeta 1 -->
+          <article class="liquid-glass rounded-3xl p-7 sm:p-8 hover:shadow-glass-lg transition-all duration-300">
+            <div class="w-12 h-12 rounded-2xl bg-mango/15 text-mango flex items-center justify-center mb-6">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+              </svg>
+            </div>
+            <h3 class="font-display font-extrabold text-xl text-carbon mb-2.5">Mismo equipo y trato directo</h3>
+            <p class="text-carbon/70 text-sm sm:text-base leading-relaxed">
+              Seguimos siendo las mismas personas detrás de cada proyecto, con la misma comunicación cercana y sin intermediarios.
+            </p>
+          </article>
+
+          <!-- Tarjeta 2 -->
+          <article class="liquid-glass rounded-3xl p-7 sm:p-8 hover:shadow-glass-lg transition-all duration-300">
+            <div class="w-12 h-12 rounded-2xl bg-tallo/15 text-tallo flex items-center justify-center mb-6">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                <polyline points="9 12 11 14 15 10"></polyline>
+              </svg>
+            </div>
+            <h3 class="font-display font-extrabold text-xl text-carbon mb-2.5">Tus proyectos siguen intactos</h3>
+            <p class="text-carbon/70 text-sm sm:text-base leading-relaxed">
+              Todos tus sitios web, desarrollos, colaboraciones y acuerdos activos continúan sin interrupciones y con el mismo respaldo.
+            </p>
+          </article>
+
+          <!-- Tarjeta 3 -->
+          <article class="liquid-glass rounded-3xl p-7 sm:p-8 hover:shadow-glass-lg transition-all duration-300">
+            <div class="w-12 h-12 rounded-2xl bg-morado/12 text-morado flex items-center justify-center mb-6">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                <polyline points="2 17 12 22 22 17"></polyline>
+                <polyline points="2 12 12 17 22 12"></polyline>
+              </svg>
+            </div>
+            <h3 class="font-display font-extrabold text-xl text-carbon mb-2.5">Todo en un solo lugar</h3>
+            <p class="text-carbon/70 text-sm sm:text-base leading-relaxed">
+              Ahora tecnología, diseño y estrategia conviven bajo un mismo techo para darte soluciones más ágiles y creativas.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         7. AGRADECIMIENTO Y CIERRE CON CTAs
+    ========================================================== -->
+    <section id="gracias" class="relative py-20 sm:py-28 px-4 sm:px-6">
+      <div class="max-w-4xl mx-auto reveal-on-scroll">
+        <div class="liquid-glass-strong rounded-[2.25rem] p-8 sm:p-12 md:p-16 relative overflow-hidden text-center">
+          <div class="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-mango via-chile to-morado"></div>
+
+          <!-- Isotipo MC que pulsa al celebrar -->
+          <div id="gratitudeBadge" class="inline-flex items-center justify-center mb-6 transition-transform duration-500">
+            <svg class="w-14 h-14 drop-shadow-sm" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Isotipo MC">
+              <defs>
+                <linearGradient id="mcRingThanks" x1="15" y1="10" x2="88" y2="90" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#FF9E00" />
+                  <stop offset="52%" stop-color="#E63946" />
+                  <stop offset="100%" stop-color="#7209B7" />
+                </linearGradient>
+              </defs>
+              <circle cx="50" cy="50" r="44" fill="#FFFFFF" stroke="url(#mcRingThanks)" stroke-width="6.5" />
+              <path d="M23 68V34.5C23 32.5 25.3 31.4 26.9 32.7L38.2 42.3L49.5 32.7C51.1 31.4 53.4 32.5 53.4 34.5V68H45.6V45.4L38.2 51.8L30.8 45.4V68H23Z" fill="#FF9E00" />
+              <path d="M68.5 32.5C70 28.5 73.2 26 76.8 25.5" stroke="#2A9D8F" stroke-width="3.4" stroke-linecap="round" />
+              <path d="M64.2 35.2C66.8 33.4 70.6 33.4 73.2 35.2" stroke="#2A9D8F" stroke-width="3" stroke-linecap="round" />
+              <path d="M77.5 44.5C75.1 41.3 71.8 39.8 68.1 39.8C62.2 39.8 58 44.4 58 51.3C58 58.3 62.2 62.8 68.2 62.8C71.9 62.8 75.2 61.2 77.5 58L82.2 62.6C78.7 66.9 73.8 69.2 67.8 69.2C57.6 69.2 50.4 61.9 50.4 51.3C50.4 40.7 57.6 33.4 67.8 33.4C73.8 33.4 78.7 35.7 82.2 40L77.5 44.5Z" fill="#E63946" />
+            </svg>
+          </div>
+
+          <span class="block text-xs font-bold uppercase tracking-[0.24em] text-mango mb-3">Gracias por ser parte</span>
+
+          <h2 class="font-display font-extrabold text-3xl sm:text-5xl tracking-tight text-carbon mb-6 leading-tight">
+            Esta evolución existe gracias a ti
+          </h2>
+
+          <div class="max-w-2xl mx-auto space-y-4 text-carbon/75 text-base sm:text-lg leading-relaxed mb-10">
+            <p>
+              A todos nuestros clientes, aliados y colaboradores que confiaron en nosotros desde el inicio: gracias por abrirnos las puertas de sus proyectos y crecer junto con nosotros.
+            </p>
+            <p>
+              Hoy abrimos una etapa más valiente, creativa y poderosa como <strong class="text-carbon font-semibold">Mango con Chile</strong>. Nos emociona todo lo que vamos a construir juntos.
+            </p>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <button
+              id="celebrateBtn"
+              type="button"
+              class="btn-magnetic w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full bg-carbon text-white font-display font-bold text-sm sm:text-base shadow-glass-lg hover:bg-carbon/90 active:scale-95"
+            >
+              <svg class="w-5 h-5 text-amarillo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6L12 2z"></path>
+              </svg>
+              <span>Celebrar juntos</span>
+            </button>
+
+            <a
+              href="https://wa.me/525546459918?text=Hola%2C%20acabo%20de%20ver%20la%20evoluci%C3%B3n%20a%20Mango%20con%20Chile.%20%C2%A1Hablemos%20de%20lo%20que%20viene!"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full bg-white hover:bg-crema text-carbon font-display font-bold text-sm sm:text-base border border-carbon/12 shadow-sm transition-all"
+            >
+              <svg class="w-4 h-4 text-tallo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+              </svg>
+              <span>Hablemos de lo que viene</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       8. FOOTER MINIMALISTA
+  ========================================================== -->
+  <footer class="border-t border-carbon/8 py-10 px-4 sm:px-6 bg-white/45">
+    <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-5">
+      <div class="flex items-center gap-3.5">
+        <svg class="w-9 h-9 shrink-0" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Isotipo MC">
+          <defs>
+            <linearGradient id="mcRingFooter" x1="15" y1="10" x2="88" y2="90" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FF9E00" />
+              <stop offset="52%" stop-color="#E63946" />
+              <stop offset="100%" stop-color="#7209B7" />
+            </linearGradient>
+          </defs>
+          <circle cx="50" cy="50" r="44" fill="#FFFFFF" stroke="url(#mcRingFooter)" stroke-width="6.5" />
+          <path d="M23 68V34.5C23 32.5 25.3 31.4 26.9 32.7L38.2 42.3L49.5 32.7C51.1 31.4 53.4 32.5 53.4 34.5V68H45.6V45.4L38.2 51.8L30.8 45.4V68H23Z" fill="#FF9E00" />
+          <path d="M68.5 32.5C70 28.5 73.2 26 76.8 25.5" stroke="#2A9D8F" stroke-width="3.4" stroke-linecap="round" />
+          <path d="M64.2 35.2C66.8 33.4 70.6 33.4 73.2 35.2" stroke="#2A9D8F" stroke-width="3" stroke-linecap="round" />
+          <path d="M77.5 44.5C75.1 41.3 71.8 39.8 68.1 39.8C62.2 39.8 58 44.4 58 51.3C58 58.3 62.2 62.8 68.2 62.8C71.9 62.8 75.2 61.2 77.5 58L82.2 62.6C78.7 66.9 73.8 69.2 67.8 69.2C57.6 69.2 50.4 61.9 50.4 51.3C50.4 40.7 57.6 33.4 67.8 33.4C73.8 33.4 78.7 35.7 82.2 40L77.5 44.5Z" fill="#E63946" />
+        </svg>
+        <p class="font-display font-bold text-xs sm:text-sm text-carbon/85">
+          &copy; 2026 Mango con Chile — Agencia de Innovación y Tecnología
+        </p>
+      </div>
+
+      <div class="flex items-center gap-2" aria-hidden="true">
+        <span class="w-2.5 h-2.5 rounded-full bg-mango"></span>
+        <span class="w-2.5 h-2.5 rounded-full bg-chile"></span>
+        <span class="w-2.5 h-2.5 rounded-full bg-amarillo"></span>
+        <span class="w-2.5 h-2.5 rounded-full bg-morado"></span>
+        <span class="w-2.5 h-2.5 rounded-full bg-carbon"></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       REPRODUCTOR FLOTANTE LIQUID GLASS (BOTTOM-RIGHT, SIN UPLOAD)
+  ========================================================== -->
+  <div
+    id="audioPlayerPill"
+    class="fixed bottom-5 right-5 z-40 liquid-glass-strong rounded-full px-3 py-2 flex items-center gap-2.5 shadow-glass-lg"
+  >
+    <!-- Ecualizador animado de 4 barras -->
+    <div id="eqBars" class="flex items-end gap-0.5 h-5 px-2" aria-hidden="true">
+      <span class="eq-bar"></span>
+      <span class="eq-bar"></span>
+      <span class="eq-bar"></span>
+      <span class="eq-bar"></span>
+    </div>
+
+    <!-- Botón Play / Pause -->
+    <button
+      id="playPauseBtn"
+      type="button"
+      class="w-9 h-9 rounded-full bg-carbon text-white flex items-center justify-center hover:bg-carbon/90 transition-colors"
+      aria-label="Reproducir o pausar música"
+      title="Reproducir / Pausar"
+    >
+      <svg id="playIcon" class="w-4 h-4 translate-x-0.5" viewBox="0 0 24 24" fill="currentColor">
+        <polygon points="5 3 19 12 5 21 5 3"></polygon>
+      </svg>
+      <svg id="pauseIcon" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="currentColor">
+        <rect x="6" y="4" width="4" height="16" rx="1"></rect>
+        <rect x="14" y="4" width="4" height="16" rx="1"></rect>
+      </svg>
+    </button>
+
+    <!-- Botón Mute / Unmute -->
+    <button
+      id="muteBtn"
+      type="button"
+      class="w-9 h-9 rounded-full bg-crema hover:bg-white text-carbon border border-carbon/10 flex items-center justify-center transition-colors"
+      aria-label="Silenciar o activar sonido"
+      title="Silenciar / Activar"
+    >
+      <svg id="volOnIcon" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+      </svg>
+      <svg id="volOffIcon" class="w-4 h-4 hidden text-chile" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+        <line x1="23" y1="9" x2="17" y2="15"></line>
+        <line x1="17" y1="9" x2="23" y2="15"></line>
+      </svg>
+    </button>
+  </div>
+
+  <!-- =========================================================
+       LÓGICA DE AUDIO (musica.mp3 + SFX + FALLBACK), PARTÍCULAS Y UI
+  ========================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      // ---------------------------------------------------------
+      // 1. MOTOR DE AUDIO HÍBRIDO: musica.mp3 + SFX + NU-DISCO FALLBACK
+      // ---------------------------------------------------------
+      class BrandAudioEngine {
+        constructor(audioEl) {
+          this.audioEl = audioEl;
+          this.audioEl.volume = 0.65;
+          this.mode = 'mp3'; // 'mp3' | 'synth'
+          this.mp3Failed = false;
+          this.isPlaying = false;
+          this.isMuted = false;
+          this.targetVolume = 0.65;
+
+          // Web Audio API para SFX (riser/whoosh, chime) y groove de respaldo
+          this.ctx = null;
+          this.masterGain = null;
+          this.sfxGain = null;
+          this.step = 0;
+          this.intervalId = null;
+
+          // Línea de bajo funky nu-disco (16 pasos)
+          this.bassPattern = [
+            146.83, 0, 146.83, 174.61,
+            0, 146.83, 130.81, 0,
+            116.54, 0, 116.54, 130.81,
+            0, 130.81, 164.81, 174.61
+          ];
+          this.chords = [
+            [293.66, 349.23, 440.00, 523.25],
+            [233.08, 293.66, 349.23, 440.00],
+            [261.63, 329.63, 392.00, 493.88],
+            [220.00, 261.63, 329.63, 392.00]
+          ];
+
+          // Detectar si musica.mp3 no está disponible en el entorno actual
+          this.audioEl.addEventListener('error', () => {
+            this.mp3Failed = true;
+            if (this.isPlaying && this.mode === 'mp3') {
+              this.startSynthGroove();
+            }
+          });
+        }
+
+        ensureContext() {
+          if (!this.ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (!AudioCtx) return false;
+            this.ctx = new AudioCtx();
+
+            this.masterGain = this.ctx.createGain();
+            this.masterGain.gain.value = this.isMuted ? 0 : this.targetVolume * 0.40;
+            this.masterGain.connect(this.ctx.destination);
+
+            this.sfxGain = this.ctx.createGain();
+            this.sfxGain.gain.value = this.isMuted ? 0 : 0.45;
+            this.sfxGain.connect(this.ctx.destination);
+          }
+          if (this.ctx.state === 'suspended') {
+            this.ctx.resume();
+          }
+          return true;
+        }
+
+        // Efecto cinematográfico Riser + Impact Whoosh para la fusión
+        playFusionWhoosh() {
+          if (this.isMuted || !this.ensureContext()) return;
+          const now = this.ctx.currentTime;
+
+          // Riser filtrado de ruido blanco
+          const dur = 0.55;
+          const bufferSize = Math.floor(this.ctx.sampleRate * dur);
+          const buffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+          const data = buffer.getChannelData(0);
+          for (let i = 0; i < bufferSize; i++) {
+            data[i] = Math.random() * 2 - 1;
+          }
+          const noise = this.ctx.createBufferSource();
+          noise.buffer = buffer;
+
+          const filter = this.ctx.createBiquadFilter();
+          filter.type = 'bandpass';
+          filter.Q.value = 2.4;
+          filter.frequency.setValueAtTime(220, now);
+          filter.frequency.exponentialRampToValueAtTime(3400, now + dur);
+
+          const gain = this.ctx.createGain();
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.exponentialRampToValueAtTime(0.35, now + dur * 0.85);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+
+          noise.connect(filter);
+          filter.connect(gain);
+          gain.connect(this.sfxGain);
+          noise.start(now);
+
+          // Sub-impacto grave al momento del destello
+          const impactTime = now + 0.45;
+          const subOsc = this.ctx.createOscillator();
+          const subGain = this.ctx.createGain();
+          subOsc.type = 'sine';
+          subOsc.frequency.setValueAtTime(160, impactTime);
+          subOsc.frequency.exponentialRampToValueAtTime(38, impactTime + 0.42);
+          subGain.gain.setValueAtTime(0.55, impactTime);
+          subGain.gain.exponentialRampToValueAtTime(0.001, impactTime + 0.45);
+          subOsc.connect(subGain);
+          subGain.connect(this.sfxGain);
+          subOsc.start(impactTime);
+          subOsc.stop(impactTime + 0.48);
+        }
+
+        // Acorde brillante festivo para "Celebrar juntos"
+        playCelebrationChime() {
+          if (this.isMuted || !this.ensureContext()) return;
+          const now = this.ctx.currentTime;
+          const notes = [523.25, 659.25, 783.99, 1046.50, 1318.51]; // C5, E5, G5, C6, E6
+          notes.forEach((freq, idx) => {
+            const start = now + idx * 0.055;
+            const osc = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, start);
+            gain.gain.setValueAtTime(0.001, start);
+            gain.gain.linearRampToValueAtTime(0.18, start + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.001, start + 0.65);
+            osc.connect(gain);
+            gain.connect(this.sfxGain);
+            osc.start(start);
+            osc.stop(start + 0.7);
+          });
+        }
+
+        // --- Sintetizador Nu-Disco de respaldo (solo si falta musica.mp3) ---
+        playFunkyBass(freq, dur = 0.16) {
+          if (!this.ctx || !this.masterGain) return;
+          const now = this.ctx.currentTime;
+          const osc = this.ctx.createOscillator();
+          const filter = this.ctx.createBiquadFilter();
+          const gain = this.ctx.createGain();
+
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(freq / 2, now);
+          filter.type = 'lowpass';
+          filter.Q.value = 5.5;
+          filter.frequency.setValueAtTime(1100, now);
+          filter.frequency.exponentialRampToValueAtTime(220, now + dur);
+
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(0.32, now + 0.012);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+
+          osc.connect(filter);
+          filter.connect(gain);
+          gain.connect(this.masterGain);
+          osc.start(now);
+          osc.stop(now + dur + 0.03);
+        }
+
+        playKick() {
+          if (!this.ctx || !this.masterGain) return;
+          const now = this.ctx.currentTime;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(145, now);
+          osc.frequency.exponentialRampToValueAtTime(42, now + 0.11);
+          gain.gain.setValueAtTime(0.45, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+          osc.connect(gain);
+          gain.connect(this.masterGain);
+          osc.start(now);
+          osc.stop(now + 0.15);
+        }
+
+        playHat(accent) {
+          if (!this.ctx || !this.masterGain) return;
+          const now = this.ctx.currentTime;
+          const bufferSize = Math.floor(this.ctx.sampleRate * (accent ? 0.075 : 0.03));
+          const buffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+          const data = buffer.getChannelData(0);
+          for (let i = 0; i < bufferSize; i++) {
+            data[i] = Math.random() * 2 - 1;
+          }
+          const noise = this.ctx.createBufferSource();
+          noise.buffer = buffer;
+
+          const filter = this.ctx.createBiquadFilter();
+          filter.type = accent ? 'bandpass' : 'highpass';
+          filter.frequency.value = accent ? 2200 : 7500;
+
+          const gain = this.ctx.createGain();
+          gain.gain.setValueAtTime(accent ? 0.18 : 0.06, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + (accent ? 0.075 : 0.03));
+
+          noise.connect(filter);
+          filter.connect(gain);
+          gain.connect(this.masterGain);
+          noise.start(now);
+        }
+
+        playSynthStab(notes) {
+          if (!this.ctx || !this.masterGain) return;
+          const now = this.ctx.currentTime;
+          notes.forEach((freq) => {
+            const osc = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, now);
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.linearRampToValueAtTime(0.065, now + 0.018);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
+            osc.connect(gain);
+            gain.connect(this.masterGain);
+            osc.start(now);
+            osc.stop(now + 0.35);
+          });
+        }
+
+        startSynthGroove() {
+          if (!this.ensureContext()) return;
+          this.mode = 'synth';
+          this.stopSynthGroove();
+          this.isPlaying = true;
+
+          const tick = () => {
+            if (!this.isPlaying || this.mode !== 'synth') return;
+            const s = this.step % 16;
+            const bar = Math.floor(this.step / 16) % this.chords.length;
+
+            if (s % 4 === 0) this.playKick();
+            if (s === 4 || s === 12) this.playHat(true);
+            if (s % 2 === 1) this.playHat(false);
+
+            const bassNote = this.bassPattern[s];
+            if (bassNote > 0) this.playFunkyBass(bassNote);
+
+            if (s === 0 || s === 6 || s === 10) {
+              this.playSynthStab(this.chords[bar]);
+            }
+            this.step++;
+          };
+
+          tick();
+          this.intervalId = setInterval(tick, 128);
+        }
+
+        stopSynthGroove() {
+          if (this.intervalId) {
+            clearInterval(this.intervalId);
+            this.intervalId = null;
+          }
+        }
+
+        async play() {
+          this.ensureContext();
+          this.audioEl.muted = this.isMuted;
+          this.audioEl.volume = this.targetVolume;
+
+          if (!this.mp3Failed) {
+            try {
+              await this.audioEl.play();
+              this.mode = 'mp3';
+              this.stopSynthGroove();
+              this.isPlaying = true;
+              return true;
+            } catch (err) {
+              // Fallback silencioso a groove nu-disco si musica.mp3 no existe en preview
+              this.startSynthGroove();
+              return true;
+            }
+          } else {
+            this.startSynthGroove();
+            return true;
+          }
+        }
+
+        pause() {
+          this.isPlaying = false;
+          if (this.mode === 'mp3') {
+            this.audioEl.pause();
+          } else {
+            this.stopSynthGroove();
+          }
+        }
+
+        async togglePlay() {
+          if (this.isPlaying) {
+            this.pause();
+          } else {
+            await this.play();
+          }
+          return this.isPlaying;
+        }
+
+        toggleMute() {
+          this.isMuted = !this.isMuted;
+          this.audioEl.muted = this.isMuted;
+          if (this.ctx && this.masterGain && this.sfxGain) {
+            this.masterGain.gain.setTargetAtTime(
+              this.isMuted ? 0 : this.targetVolume * 0.40,
+              this.ctx.currentTime,
+              0.04
+            );
+            this.sfxGain.gain.setTargetAtTime(
+              this.isMuted ? 0 : 0.45,
+              this.ctx.currentTime,
+              0.04
+            );
+          }
+          return this.isMuted;
+        }
+
+        // Subida suave de volumen (0.65 -> 1.0 en ~1.2s) al revelar la marca
+        rampVolumeTo(newVol, durationMs = 1200) {
+          this.targetVolume = Math.max(0, Math.min(1, newVol));
+
+          if (this.mode === 'mp3') {
+            const startVol = this.audioEl.volume;
+            const startTime = performance.now();
+            const stepVol = (now) => {
+              const progress = Math.min(1, (now - startTime) / durationMs);
+              this.audioEl.volume = startVol + (this.targetVolume - startVol) * progress;
+              if (progress < 1) requestAnimationFrame(stepVol);
+            };
+            requestAnimationFrame(stepVol);
+          } else if (this.masterGain && this.ctx && !this.isMuted) {
+            this.masterGain.gain.linearRampToValueAtTime(
+              this.targetVolume * 0.48,
+              this.ctx.currentTime + durationMs / 1000
+            );
+          }
+        }
+      }
+
+      const bgMusicEl = document.getElementById('bg-music');
+      const audioEngine = new BrandAudioEngine(bgMusicEl);
+
+      // ---------------------------------------------------------
+      // 2. SISTEMA DE PARTÍCULAS FÍSICAS EN <CANVAS>
+      // ---------------------------------------------------------
+      const canvas = document.getElementById('fxCanvas');
+      const ctx2d = canvas.getContext('2d');
+      let particles = [];
+      let animFrameId = null;
+
+      function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+
+      const BRAND_COLORS = ['#FF9E00', '#E63946', '#FFD166', '#7209B7'];
+
+      function spawnBurst(originX, originY, count = 100, spreadPower = 15) {
+        for (let i = 0; i < count; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = 3 + Math.random() * spreadPower;
+          particles.push({
+            x: originX,
+            y: originY,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 3.8,
+            size: 5 + Math.random() * 8,
+            color: BRAND_COLORS[i % BRAND_COLORS.length],
+            shape: i % 3, // 0: círculo, 1: píldora, 2: triángulo
+            rotation: Math.random() * Math.PI * 2,
+            vRot: (Math.random() - 0.5) * 0.24,
+            alpha: 1,
+            decay: 0.011 + Math.random() * 0.01,
+            gravity: 0.25
+          });
+        }
+        if (!animFrameId) animateParticles();
+      }
+
+      function animateParticles() {
+        ctx2d.clearRect(0, 0, canvas.width, canvas.height);
+
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += p.gravity;
+          p.vx *= 0.985;
+          p.rotation += p.vRot;
+          p.alpha -= p.decay;
+
+          if (p.alpha <= 0) {
+            particles.splice(i, 1);
+            continue;
+          }
+
+          ctx2d.save();
+          ctx2d.globalAlpha = Math.max(0, p.alpha);
+          ctx2d.translate(p.x, p.y);
+          ctx2d.rotate(p.rotation);
+          ctx2d.fillStyle = p.color;
+
+          if (p.shape === 0) {
+            ctx2d.beginPath();
+            ctx2d.arc(0, 0, p.size * 0.48, 0, Math.PI * 2);
+            ctx2d.fill();
+          } else if (p.shape === 1) {
+            const w = p.size * 1.4;
+            const h = p.size * 0.55;
+            const r = h / 2;
+            ctx2d.beginPath();
+            ctx2d.roundRect(-w / 2, -h / 2, w, h, r);
+            ctx2d.fill();
+          } else {
+            ctx2d.beginPath();
+            ctx2d.moveTo(0, -p.size * 0.62);
+            ctx2d.lineTo(p.size * 0.58, p.size * 0.48);
+            ctx2d.lineTo(-p.size * 0.58, p.size * 0.48);
+            ctx2d.closePath();
+            ctx2d.fill();
+          }
+          ctx2d.restore();
+        }
+
+        if (particles.length > 0) {
+          animFrameId = requestAnimationFrame(animateParticles);
+        } else {
+          ctx2d.clearRect(0, 0, canvas.width, canvas.height);
+          animFrameId = null;
+        }
+      }
+
+      // ---------------------------------------------------------
+      // 3. CONTROLES DE CORTINA Y REPRODUCTOR FLOTANTE
+      // ---------------------------------------------------------
+      const entryCurtain = document.getElementById('entryCurtain');
+      const enterExperienceBtn = document.getElementById('enterExperienceBtn');
+      const enterSilentBtn = document.getElementById('enterSilentBtn');
+
+      const eqBars = document.getElementById('eqBars');
+      const playPauseBtn = document.getElementById('playPauseBtn');
+      const playIcon = document.getElementById('playIcon');
+      const pauseIcon = document.getElementById('pauseIcon');
+      const muteBtn = document.getElementById('muteBtn');
+      const volOnIcon = document.getElementById('volOnIcon');
+      const volOffIcon = document.getElementById('volOffIcon');
+
+      function syncPlayerUI() {
+        if (audioEngine.isPlaying && !audioEngine.isMuted) {
+          eqBars.classList.add('audio-playing');
+        } else {
+          eqBars.classList.remove('audio-playing');
+        }
+
+        if (audioEngine.isPlaying) {
+          playIcon.classList.add('hidden');
+          pauseIcon.classList.remove('hidden');
+        } else {
+          playIcon.classList.remove('hidden');
+          pauseIcon.classList.add('hidden');
+        }
+
+        if (audioEngine.isMuted) {
+          volOnIcon.classList.add('hidden');
+          volOffIcon.classList.remove('hidden');
+        } else {
+          volOnIcon.classList.remove('hidden');
+          volOffIcon.classList.add('hidden');
+        }
+      }
+
+      async function enterExperience(withMusic) {
+        entryCurtain.classList.add('curtain-hidden');
+        document.body.classList.remove('curtain-locked');
+
+        if (withMusic) {
+          audioEngine.targetVolume = 0.65;
+          await audioEngine.play();
+        }
+        syncPlayerUI();
+      }
+
+      enterExperienceBtn.addEventListener('click', () => enterExperience(true));
+      enterSilentBtn.addEventListener('click', () => enterExperience(false));
+
+      playPauseBtn.addEventListener('click', async () => {
+        await audioEngine.togglePlay();
+        syncPlayerUI();
+      });
+
+      muteBtn.addEventListener('click', () => {
+        audioEngine.toggleMute();
+        syncPlayerUI();
+      });
+
+      // ---------------------------------------------------------
+      // 4. ESCENARIO INTERACTIVO DE FUSIÓN 3D + RISER + DROP
+      // ---------------------------------------------------------
+      const fusionStage = document.getElementById('fusionStage');
+      const fusionInputs = document.getElementById('fusionInputs');
+      const fusionResult = document.getElementById('fusionResult');
+      const fusionFlash = document.getElementById('fusionFlash');
+      const shockwaveRing = document.getElementById('shockwaveRing');
+      const discoverEvolutionBtn = document.getElementById('discoverEvolutionBtn');
+      const replayFusionBtn = document.getElementById('replayFusionBtn');
+      const revealedLogoWrap = document.getElementById('revealedLogoWrap');
+
+      let isMerging = false;
+
+      function triggerFusion() {
+        if (isMerging || fusionStage.classList.contains('is-merged')) return;
+        isMerging = true;
+
+        // Sube el volumen de 0.65 a 1.0 suavemente (~1.2s) + efecto riser/whoosh
+        if (audioEngine.isPlaying) {
+          audioEngine.rampVolumeTo(1.0, 1200);
+        }
+        audioEngine.playFusionWhoosh();
+
+        fusionStage.classList.add('is-merging');
+
+        setTimeout(() => {
+          fusionFlash.classList.remove('animate-flash');
+          shockwaveRing.classList.remove('animate-shockwave');
+          void fusionFlash.offsetWidth;
+          fusionFlash.classList.add('animate-flash');
+          shockwaveRing.classList.add('animate-shockwave');
+
+          const rect = fusionStage.getBoundingClientRect();
+          spawnBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 130, 17);
+        }, 460);
+
+        setTimeout(() => {
+          fusionInputs.classList.add('hidden');
+          fusionResult.classList.remove('hidden');
+          requestAnimationFrame(() => {
+            fusionStage.classList.remove('is-merging');
+            fusionStage.classList.add('is-merged');
+            isMerging = false;
+          });
+        }, 680);
+      }
+
+      function resetFusion() {
+        if (isMerging) return;
+        fusionStage.classList.remove('is-merged', 'is-merging');
+        fusionResult.classList.add('hidden');
+        fusionInputs.classList.remove('hidden');
+      }
+
+      discoverEvolutionBtn.addEventListener('click', triggerFusion);
+      replayFusionBtn.addEventListener('click', () => {
+        resetFusion();
+        setTimeout(triggerFusion, 360);
+      });
+
+      // ---------------------------------------------------------
+      // 5. BOTÓN "CELEBRAR JUNTOS" (CHIME + CONFETI FÍSICO)
+      // ---------------------------------------------------------
+      const celebrateBtn = document.getElementById('celebrateBtn');
+      const gratitudeBadge = document.getElementById('gratitudeBadge');
+
+      celebrateBtn.addEventListener('click', () => {
+        audioEngine.playCelebrationChime();
+
+        const rect = celebrateBtn.getBoundingClientRect();
+        spawnBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 130, 18);
+
+        setTimeout(() => {
+          spawnBurst(window.innerWidth * 0.22, window.innerHeight * 0.42, 70, 14);
+          spawnBurst(window.innerWidth * 0.78, window.innerHeight * 0.42, 70, 14);
+        }, 210);
+
+        [gratitudeBadge, revealedLogoWrap].forEach((el) => {
+          if (!el) return;
+          el.classList.remove('pulse-celebrate');
+          void el.offsetWidth;
+          el.classList.add('pulse-celebrate');
+        });
+      });
+
+      // ---------------------------------------------------------
+      // 6. EFECTO 3D TILT EN TARJETAS (DESKTOP)
+      // ---------------------------------------------------------
+      const tiltCards = document.querySelectorAll('.tilt-card');
+      tiltCards.forEach((card) => {
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          const rotateY = ((x / rect.width) - 0.5) * 10;
+          const rotateX = ((y / rect.height) - 0.5) * -10;
+          card.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
+        });
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = '';
+        });
+      });
+
+      // ---------------------------------------------------------
+      // 7. REVELACIONES SUAVES AL HACER SCROLL
+      // ---------------------------------------------------------
+      const scrollElements = document.querySelectorAll('.reveal-on-scroll');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.14, rootMargin: '0px 0px -30px 0px' }
+        );
+        scrollElements.forEach((el) => observer.observe(el));
+      } else {
+        scrollElements.forEach((el) => el.classList.add('is-visible'));
+      }
+    })();
+  </script>
+</body>
+</html>
